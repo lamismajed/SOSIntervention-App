@@ -27,6 +27,22 @@ public class MainActivity extends AppCompatActivity {
         ExpertAdapter adapter = new ExpertAdapter(this, new ArrayList<>(tous));
         ListView liste = findViewById(R.id.listExperts);
         liste.setAdapter(adapter);
+        liste.setOnItemClickListener((parent, view, position, id) -> {
+            Expert e = adapter.getItem(position);
+            android.content.Intent i = new android.content.Intent(this, DetailActivity.class);
+            i.putExtra("LM_EXPERT_NOM", e.nom);
+            i.putExtra("LM_EXPERT_SPECIALITE", e.specialite);
+            i.putExtra("LM_EXPERT_TARIF", e.tarifHoraire);
+            i.putExtra("LM_EXPERT_TELEPHONE", e.telephone);
+            i.putExtra("LM_EXPERT_EMAIL", e.email);
+            i.putExtra("LM_EXPERT_LATITUDE", e.latitude);
+            i.putExtra("LM_EXPERT_LONGITUDE", e.longitude);
+            i.putExtra("LM_EXPERT_DISPO", e.estDisponible);
+            i.putExtra("LM_EXPERT_ICONE", e.iconeResId);
+            i.putExtra("LM_EXPERT_POSITION", position);
+            i.putExtra("LM_EXPERT_TOTAL", adapter.getCount());
+            startActivity(i);
+        });
         CheckBox chk = findViewById(R.id.chkDispo);
         chk.setOnCheckedChangeListener((bouton, coche) -> {
             adapter.clear();

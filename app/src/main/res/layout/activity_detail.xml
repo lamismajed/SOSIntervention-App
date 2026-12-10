@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <ImageView android:id="@+id/imgDetail"
+        android:layout_width="80dp" android:layout_height="80dp" />
+    <TextView android:id="@+id/txtInfos"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="18sp" />
+    <Button android:id="@+id/btnAppeler"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Appeler" />
+    <Button android:id="@+id/btnLocaliser"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Localiser" />
+    <Button android:id="@+id/btnDevis"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Demander un devis" />
+</LinearLayout>
