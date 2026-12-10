@@ -1,6 +1,7 @@
 package com.example.sosintervention;
 
 import android.widget.ListView;
+import android.widget.CheckBox;
 import java.util.ArrayList;
 import android.os.Bundle;
 
@@ -26,5 +27,13 @@ public class MainActivity extends AppCompatActivity {
         ExpertAdapter adapter = new ExpertAdapter(this, new ArrayList<>(tous));
         ListView liste = findViewById(R.id.listExperts);
         liste.setAdapter(adapter);
+        CheckBox chk = findViewById(R.id.chkDispo);
+        chk.setOnCheckedChangeListener((bouton, coche) -> {
+            adapter.clear();
+            for (Expert e : tous) {
+                if (!coche || e.estDisponible) adapter.add(e);
+            }
+            adapter.notifyDataSetChanged();
+        });
     }
 }
