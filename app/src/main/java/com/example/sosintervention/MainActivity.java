@@ -1,5 +1,7 @@
 package com.example.sosintervention;
 
+import android.widget.ListView;
+import java.util.ArrayList;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,5 +22,9 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        ArrayList<Expert> tous = Expert.charger();
+        ExpertAdapter adapter = new ExpertAdapter(this, new ArrayList<>(tous));
+        ListView liste = findViewById(R.id.listExperts);
+        liste.setAdapter(adapter);
     }
 }
